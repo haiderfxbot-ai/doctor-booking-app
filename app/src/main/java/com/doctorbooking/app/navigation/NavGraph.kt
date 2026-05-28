@@ -5,7 +5,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -34,6 +36,7 @@ fun NavGraph(
     navController: NavHostController = rememberNavController()
 ) {
     val firebaseService = remember { FirebaseService() }
+    val coroutineScope = rememberCoroutineScope()
     var startDestination by remember { mutableStateOf<Screen>(Screen.Splash) }
     var isLoading by remember { mutableStateOf(true) }
 
@@ -120,9 +123,11 @@ fun NavGraph(
                 onNavigateToProfile = { navController.navigate(Screen.DoctorProfile) },
                 onNavigateToAppointments = { navController.navigate(Screen.DoctorAppointments) },
                 onLogout = {
-                    firebaseService.logout()
-                    navController.navigate(Screen.RoleSelection) {
-                        popUpTo(0) { inclusive = true }
+                    coroutineScope.launch {
+                        firebaseService.logout()
+                        navController.navigate(Screen.RoleSelection) {
+                            popUpTo(0) { inclusive = true }
+                        }
                     }
                 }
             )
@@ -154,9 +159,11 @@ fun NavGraph(
                 onNavigateToAppointments = { navController.navigate(Screen.PatientAppointments) },
                 onProfileClick = { navController.navigate(Screen.PatientProfile) },
                 onLogout = {
-                    firebaseService.logout()
-                    navController.navigate(Screen.RoleSelection) {
-                        popUpTo(0) { inclusive = true }
+                    coroutineScope.launch {
+                        firebaseService.logout()
+                        navController.navigate(Screen.RoleSelection) {
+                            popUpTo(0) { inclusive = true }
+                        }
                     }
                 }
             )

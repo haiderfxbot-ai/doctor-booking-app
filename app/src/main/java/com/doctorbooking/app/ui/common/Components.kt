@@ -99,7 +99,8 @@ fun AppTextField(
     errorMessage: String = "",
     keyboardType: androidx.compose.ui.text.input.KeyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
     visualTransformation: androidx.compose.ui.text.input.VisualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
-    leadingIcon: @Composable (() -> Unit)? = null
+    leadingIcon: @Composable (() -> Unit)? = null,
+    trailingIcon: @Composable (() -> Unit)? = null
 ) {
     OutlinedTextField(
         value = value,
@@ -114,6 +115,7 @@ fun AppTextField(
         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = keyboardType),
         visualTransformation = visualTransformation,
         leadingIcon = leadingIcon,
+        trailingIcon = trailingIcon,
         singleLine = true,
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Primary,

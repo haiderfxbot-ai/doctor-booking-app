@@ -29,7 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.doctorbooking.app.ui.common.AppointmentCard
-import com.doctorbooking.app.ui.common.CancelledColor
+import com.doctorbooking.app.ui.theme.CancelledColor
 import com.doctorbooking.app.ui.common.LoadingScreen
 import com.doctorbooking.app.ui.theme.Primary
 
